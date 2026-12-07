@@ -8,7 +8,6 @@ YouTube: **[paste your link here after uploading]**
 
 ## What's in this repo
 - `slides/` - the presentation slides (export from Canva as PowerPoint and put the file here)
-- `SCRIPT.md` - the script I used for the 6 minute video
 - `demo/agent.py` - a small AI agent I wrote to show how the agent loop works
 - `demo/grades.csv` - sample grades the demo agent reads
 
