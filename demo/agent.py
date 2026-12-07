@@ -1,27 +1,22 @@
-# Tiny AI agent demo for my semester project (AI Agents)
+# Tiny AI agent demo 
 # Tahamid Motin
 #
 # The point of this is to show the agent loop:
-#   look at the goal -> pick a tool -> run it -> look at the result -> repeat
-# until the agent decides it's done.
-#
-# The "brain" here is just if-statements so it runs offline with no API key.
-# In a real agent you'd swap pick_next_step() for a call to an LLM
-# (ChatGPT, Claude, Gemini, etc.) and the rest of the loop stays the same.
+# look at the goal -> pick a tool -> run it -> look at the result -> repeat
+# The "brain" here is just if-statements 
 
 import csv
 import sys
 
 GRADES_FILE = "grades.csv"
 TODO_FILE = "todo.txt"
-MAX_STEPS = 6   # safety limit so it can't loop forever
+MAX_STEPS = 6   
 
 
 # ---------- tools ----------
 # each tool is a normal function. the agent can only affect the world through these.
 
 def read_grades(category):
-    """returns a list of percentages for assignments that start with category (ex: 'Quiz')"""
     percents = []
     with open(GRADES_FILE) as f:
         for row in csv.DictReader(f):
@@ -31,7 +26,6 @@ def read_grades(category):
 
 
 def calculator(numbers):
-    """just averages a list of numbers"""
     if len(numbers) == 0:
         return 0
     return round(sum(numbers) / len(numbers), 1)
@@ -53,10 +47,7 @@ TOOLS = {
 # ---------- the "brain" ----------
 
 def pick_next_step(goal, memory):
-    """
-    looks at the goal + what happened so far and decides what to do next.
-    returns (tool_name, tool_input, reason) or ("done", final_answer, reason)
-    """
+
     goal = goal.lower()
 
     # figure out which category the user cares about
@@ -91,7 +82,7 @@ def pick_next_step(goal, memory):
 def run_agent(goal):
     print("GOAL:", goal)
     print()
-    memory = {}   # what the agent has learned so far
+    memory = {}   
 
     for step in range(1, MAX_STEPS + 1):
         tool_name, tool_input, reason = pick_next_step(goal, memory)
@@ -109,7 +100,7 @@ def run_agent(goal):
         print("  result:  ", result)
         print()
 
-        # save the result so the brain can see it next time around
+        
         if tool_name == "read_grades":
             memory["grades"] = result
         elif tool_name == "calculator":
