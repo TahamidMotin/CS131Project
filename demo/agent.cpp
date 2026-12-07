@@ -1,10 +1,6 @@
-// Tiny AI agent demo for my semester project (AI Agents)
+// Tiny AI agent demo
 // Tahamid Motin
-//
-// The point of this is to show the agent loop:
-//   look at the goal -> pick a tool -> run it -> look at the result -> repeat
-//
-// The "brain" here is just if-statement=
+
 
 #include <algorithm>
 #include <cmath>
