@@ -3,11 +3,8 @@
 //
 // The point of this is to show the agent loop:
 //   look at the goal -> pick a tool -> run it -> look at the result -> repeat
-// until the agent decides it's done.
 //
-// The "brain" here is just if-statements so it runs offline with no API key.
-// In a real agent you'd swap pickNextStep() for a call to an LLM
-// (ChatGPT, Claude, Gemini, etc.) and the rest of the loop stays the same.
+// The "brain" here is just if-statement=
 
 #include <algorithm>
 #include <cmath>
@@ -20,10 +17,8 @@ using namespace std;
 
 const string GRADES_FILE = "grades.csv";
 const string TODO_FILE = "todo.txt";
-const int MAX_STEPS = 6;   // safety limit so it can't loop forever
+const int MAX_STEPS = 6;  
 
-
-// what the agent has learned so far
 struct Memory {
     bool haveGrades = false;
     vector<double> grades;
@@ -37,9 +32,9 @@ struct Memory {
 
 // one decision from the brain
 struct Step {
-    string tool;     // "read_grades", "calculator", "add_todo" or "done"
-    string input;    // category name, task text, or the final answer
-    string reason;   // why it picked this
+    string tool;     
+    string input;    
+    string reason;   
 };
 
 
@@ -54,7 +49,6 @@ bool startsWith(const string& text, const string& prefix) {
     return text.substr(0, prefix.size()) == prefix;
 }
 
-// turns 82.5 into "82.5" (always one decimal place)
 string oneDecimal(double x) {
     ostringstream out;
     out.setf(ios::fixed);
@@ -65,14 +59,11 @@ string oneDecimal(double x) {
 
 
 // ---------- tools ----------
-// each tool is a normal function. the agent can only affect the world through these.
-
-// returns the percentages for every assignment that starts with category (ex: "Quiz")
 vector<double> readGrades(const string& category) {
     vector<double> percents;
     ifstream file(GRADES_FILE);
     string line;
-    getline(file, line);   // skip the header row
+    getline(file, line);  
 
     while (getline(file, line)) {
         stringstream row(line);
@@ -88,7 +79,6 @@ vector<double> readGrades(const string& category) {
     return percents;
 }
 
-// just averages a list of numbers
 double calculator(const vector<double>& numbers) {
     if (numbers.empty()) {
         return 0;
@@ -97,7 +87,7 @@ double calculator(const vector<double>& numbers) {
     for (double n : numbers) {
         total += n;
     }
-    return round(total / numbers.size() * 10) / 10;   // round to 1 decimal
+    return round(total / numbers.size() * 10) / 10;  
 }
 
 string addTodo(const string& task) {
@@ -108,8 +98,6 @@ string addTodo(const string& task) {
 
 
 // ---------- the "brain" ----------
-
-// looks at the goal + what happened so far and decides what to do next
 Step pickNextStep(string goal, const Memory& memory) {
     goal = toLower(goal);
 
@@ -131,7 +119,6 @@ Step pickNextStep(string goal, const Memory& memory) {
         return {"calculator", "", "I have the scores, now I'll average them"};
     }
 
-    // if the average is low, the agent decides on its own to plan some studying
     bool wantsTodo = goal.find("todo") != string::npos || goal.find("plan") != string::npos;
     if (wantsTodo && !memory.haveTodo) {
         string task;
@@ -143,7 +130,7 @@ Step pickNextStep(string goal, const Memory& memory) {
         return {"add_todo", task, "the user wanted a plan so I'll put it on the to-do list"};
     }
 
-    // nothing left to do
+
     string answer = "Your " + categoryLower + " average is " + oneDecimal(memory.average) + "%.";
     if (memory.haveTodo) {
         answer += " I added \"" + memory.todo + "\" to your to-do list.";
@@ -200,7 +187,6 @@ void runAgent(const string& goal) {
 int main(int argc, char* argv[]) {
     string goal = "What's my quiz average? If it's bad, plan some studying on my todo list.";
 
-    // or pass your own goal on the command line
     if (argc > 1) {
         goal = "";
         for (int i = 1; i < argc; i++) {
