@@ -4,7 +4,7 @@
 **Topic:** AI Agents
 
 ## Video
-YouTube: **[paste your link here after uploading]**
+YouTube: **(https://youtu.be/zzGfMxhrBCM)**
 
 ## What's in this repo
 - `slides/` - the presentation slides (export from Canva as PowerPoint and put the file here)
